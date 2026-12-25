@@ -20,6 +20,7 @@ executable('signal', ['signal.c'], link_args: ['-static'])
 executable('forkexec', ['forkexec.c'])
 
 executable('thread', ['thread.c'], dependencies: dependency('threads'))
+executable('cow_race', ['cow_race.c'], link_args: ['-static'], dependencies: dependency('threads'))
 
 # various tests for code that modifies itself
 executable('modify', ['modify.c'], link_args: ['-zexecstack'])
