@@ -257,7 +257,9 @@ void *mem_ptr(struct mem *mem, addr_t addr, int type) {
         // next time you touch this function.
         read_wrunlock(&mem->lock);
         write_wrlock(&mem->lock);
-        pt_map_nothing(mem, page, 1, P_WRITE | P_GROWSDOWN);
+        // another thread may have grown it while the lock was dropped
+        if (mem_pt(mem, page) == NULL)
+            pt_map_nothing(mem, page, 1, P_WRITE | P_GROWSDOWN);
         write_wrunlock(&mem->lock);
         read_wrlock(&mem->lock);
 
